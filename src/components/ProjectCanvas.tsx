@@ -64,10 +64,10 @@ export function ProjectCanvas({
     const isDark = theme === 'dark';
 
     const drawSonicIdentity = (w: number, h: number, t: number, sf: 0 | 1 | 2 | null) => {
-      const bg = isDark ? '#0D0E12' : '#ECE7DC';
+      const bg = isDark ? '#08080F' : '#ECE7DC';
       const ink = isDark ? '#F5F3EE' : '#121214';
-      const accent = isDark ? '#E6FF4B' : '#FF4D29';
-      const secondary = isDark ? '#8B5CF6' : '#1E1E24';
+      const accent = isDark ? '#67E8F9' : '#FF4D29';
+      const secondary = isDark ? '#A78BFA' : '#1E1E24';
       const grid = isDark ? 'rgba(245,243,238,0.06)' : 'rgba(18,18,20,0.07)';
 
       ctx.fillStyle = bg;
@@ -79,7 +79,7 @@ export function ProjectCanvas({
       const minD = Math.min(w, h);
 
       const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, minD * 0.65);
-      g.addColorStop(0, isDark ? 'rgba(230,255,75,0.14)' : 'rgba(255,77,41,0.14)');
+      g.addColorStop(0, isDark ? 'rgba(103,232,249,0.16)' : 'rgba(255,77,41,0.14)');
       g.addColorStop(1, 'transparent');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
@@ -127,10 +127,10 @@ export function ProjectCanvas({
     };
 
     const drawSpatial3D = (w: number, h: number, t: number, sf: 0 | 1 | 2 | null) => {
-      const bg = isDark ? '#0B0B10' : '#E7E2D8';
+      const bg = isDark ? '#08080F' : '#E7E2D8';
       const ink = isDark ? '#F5F3EE' : '#121214';
-      const accent = isDark ? '#8B5CF6' : '#FF4D29';
-      const lime = isDark ? '#E6FF4B' : '#121214';
+      const accent = isDark ? '#A78BFA' : '#FF4D29';
+      const lime = isDark ? '#67E8F9' : '#121214';
 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
@@ -231,9 +231,9 @@ export function ProjectCanvas({
     };
 
     const drawFestivalTitles = (w: number, h: number, t: number, sf: 0 | 1 | 2 | null) => {
-      const bg = isDark ? '#09090B' : '#171618'; // Editorial film darkroom look in both themes with warm paper trim
+      const bg = isDark ? '#07070D' : '#171618'; // Editorial film darkroom look in both themes with warm paper trim
       const stripeBase = isDark ? '#F5F3EE' : '#F7F5F0';
-      const accent = isDark ? '#E6FF4B' : '#FF4D29';
+      const accent = isDark ? '#67E8F9' : '#FF4D29';
 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
@@ -257,7 +257,7 @@ export function ProjectCanvas({
       const sweepX = ((Math.sin(t * 0.65) * 0.5 + 0.5) * 0.7 + 0.15) * w;
       const beam = ctx.createLinearGradient(sweepX - 90, 0, sweepX + 90, 0);
       beam.addColorStop(0, 'transparent');
-      beam.addColorStop(0.5, isDark ? 'rgba(230,255,75,0.22)' : 'rgba(255,77,41,0.26)');
+      beam.addColorStop(0.5, isDark ? 'rgba(103,232,249,0.22)' : 'rgba(255,77,41,0.26)');
       beam.addColorStop(1, 'transparent');
       ctx.fillStyle = beam;
       ctx.fillRect(0, 0, w, h);
@@ -287,12 +287,12 @@ export function ProjectCanvas({
     };
 
     const drawUiMicro = (w: number, h: number, t: number, sf: 0 | 1 | 2 | null) => {
-      const bg = isDark ? '#101016' : '#EFECE4';
-      const cardBg = isDark ? '#191922' : '#FAF8F4';
+      const bg = isDark ? '#0A0A12' : '#EFECE4';
+      const cardBg = isDark ? '#141422' : '#FAF8F4';
       const border = isDark ? 'rgba(245,243,238,0.14)' : 'rgba(18,18,20,0.14)';
       const ink = isDark ? '#F5F3EE' : '#121214';
-      const accent = isDark ? '#E6FF4B' : '#FF4D29';
-      const violet = isDark ? '#8B5CF6' : '#121214';
+      const accent = isDark ? '#67E8F9' : '#FF4D29';
+      const violet = isDark ? '#A78BFA' : '#121214';
 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);

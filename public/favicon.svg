@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" fill="none">
+  <defs>
+    <linearGradient id="yas-fav-grad" x1="12" y1="12" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="0.55" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="84" height="84" rx="22" fill="#06060A"/>
+  <rect x="6" y="6" width="72" height="72" rx="20" fill="rgba(255,255,255,0.04)" stroke="url(#yas-fav-grad)" stroke-width="2.5"/>
+  <path d="M42 15C47.5 23 47.5 32 42 39C36.5 32 36.5 23 42 15Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M42 69C36.5 61 36.5 52 42 45C47.5 52 47.5 61 42 69Z" fill="url(#yas-fav-grad)" fill-opacity="0.9"/>
+  <path d="M15 42C23 36.5 32 36.5 39 42C32 47.5 23 47.5 15 42Z" fill="url(#yas-fav-grad)" fill-opacity="0.8"/>
+  <path d="M69 42C61 47.5 52 47.5 45 42C52 36.5 61 36.5 69 42Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <circle cx="42" cy="42" r="4.5" fill="#06060A" stroke="#67E8F9" stroke-width="2.5"/>
+</svg>

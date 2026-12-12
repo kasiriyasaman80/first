@@ -2,10 +2,10 @@ export type ThemeMode = 'dark' | 'light';
 
 export type ProjectCategory =
   | 'همه'
-  | 'هویت حرکتی'
-  | 'موشن ۳D'
-  | 'تیتراژ'
-  | 'موشن UI';
+  | 'موشن‌گرافیک'
+  | 'طراحی وب'
+  | 'آموزش AI'
+  | 'تامنیل';
 
 export type CanvasSceneId =
   | 'sonic-identity'
@@ -24,16 +24,16 @@ export interface StyleframeItem {
 export interface CaseStudy {
   id: string;
   sceneId: CanvasSceneId;
+  visualType: 'image' | 'landing-ui' | 'thumbnail-ui';
+  imageSrc?: string;
+  badgeLabel: string;
+  durationBadge?: string;
   title: string;
   englishSubtitle: string;
   client: string;
   category: Exclude<ProjectCategory, 'همه'>;
   yearFa: string;
-  yearEn: string;
-  duration: string;
-  fps: string;
   role: string;
-  layoutSpan: 'wide' | 'tall';
   summary: string;
   concept: string;
   challenge: string;
@@ -42,17 +42,7 @@ export interface CaseStudy {
   styleframes: StyleframeItem[];
 }
 
-export interface ShowreelChapter {
-  id: string;
-  indexFa: string;
-  title: string;
-  subtitle: string;
-  startSec: number;
-  endSec: number;
-  sceneIndex: 0 | 1 | 2 | 3;
-}
-
-export interface MotionService {
+export interface CapabilityPillar {
   numberFa: string;
   title: string;
   englishTag: string;

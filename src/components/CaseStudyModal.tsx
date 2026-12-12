@@ -1,31 +1,27 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpLeft, Pause, Play, X } from 'lucide-react';
-import { CaseStudy, ThemeMode } from '../types/portfolio';
+import { CaseStudy } from '../types/portfolio';
 import { ProjectCanvas } from './ProjectCanvas';
 
 interface CaseStudyModalProps {
   project: CaseStudy | null;
-  theme: ThemeMode;
   onClose: () => void;
   onRequestSimilar: (categoryLabel: string) => void;
 }
 
 export function CaseStudyModal({
   project,
-  theme,
   onClose,
   onRequestSimilar,
 }: CaseStudyModalProps) {
   const [selectedFrame, setSelectedFrame] = useState<0 | 1 | 2 | null>(null);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Reset stage state whenever a new project is opened
   useEffect(() => {
     setSelectedFrame(null);
     setIsPaused(false);
   }, [project?.id]);
 
-  // Body scroll lock & Escape handler
   useEffect(() => {
     if (!project) return;
     const prevOverflow = document.body.style.overflow;
@@ -54,23 +50,22 @@ export function CaseStudyModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-50 flex items-stretch justify-end bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-stretch justify-end bg-black/75 backdrop-blur-md"
       onClick={onClose}
     >
-      {/* Editorial Slide-Over Case Study Drawer */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-full w-full max-w-3xl flex-col overflow-y-auto border-r border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--fg-primary)] shadow-2xl"
+        className="relative flex h-full w-full max-w-3xl flex-col overflow-y-auto border-r border-white/15 bg-[#0A0A12]/95 text-white shadow-2xl backdrop-blur-2xl"
       >
-        {/* Sticky Modal Header */}
-        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] px-5 sm:px-8 py-4 backdrop-blur-md">
+        {/* Sticky Drawer Header */}
+        <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-white/10 bg-[#0A0A12]/85 px-5 sm:px-8 py-4 backdrop-blur-xl">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs text-[var(--fg-muted)]">
+            <div className="flex items-center gap-2 text-xs text-white/55">
+              <span className="text-[#67E8F9] font-semibold">{project.badgeLabel}</span>
+              <span aria-hidden="true">·</span>
               <span>{project.category}</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-fa">{project.yearFa}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-tech text-[11px]">{project.fps}</span>
             </div>
             <h2
               id="case-study-title"
@@ -83,33 +78,40 @@ export function CaseStudyModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="بستن کیس‌استادی"
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--fg-primary)] transition-colors hover:border-[var(--border-strong)] shrink-0"
+            aria-label="بستن جزئیات پروژه"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:border-white/35 hover:bg-white/12 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Drawer Body */}
-        <div className="flex flex-col gap-9 px-5 sm:px-8 py-6 sm:py-8">
-          {/* Interactive Canvas Preview Stage */}
+        <div className="flex flex-col gap-8 px-5 sm:px-8 py-6 sm:py-8">
+          {/* Interactive Visual Stage */}
           <div>
-            <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-              <ProjectCanvas
-                sceneId={project.sceneId}
-                theme={theme}
-                paused={isPaused}
-                styleframe={selectedFrame}
-              />
+            <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-[#06060A]">
+              {selectedFrame === null && project.visualType === 'image' && project.imageSrc ? (
+                <img
+                  src={project.imageSrc}
+                  alt={project.title}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <ProjectCanvas
+                  sceneId={project.sceneId}
+                  theme="dark"
+                  paused={isPaused}
+                  styleframe={selectedFrame}
+                />
+              )}
 
-              {/* Preview Controls Overlay */}
               <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  {selectedFrame === null ? (
+                  {selectedFrame === null && project.visualType !== 'image' ? (
                     <button
                       type="button"
                       onClick={() => setIsPaused((p) => !p)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#09090B]/75 px-3 py-1.5 text-xs font-semibold text-[#F5F3EE] border border-white/15 backdrop-blur-sm transition-colors hover:bg-[#09090B]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#06060A]/80 px-3.5 py-1.5 text-xs font-semibold text-white border border-white/20 backdrop-blur-md hover:bg-[#06060A]"
                     >
                       {isPaused ? (
                         <>
@@ -123,40 +125,40 @@ export function CaseStudyModal({
                         </>
                       )}
                     </button>
-                  ) : (
+                  ) : selectedFrame !== null ? (
                     <button
                       type="button"
                       onClick={() => setSelectedFrame(null)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-[var(--accent-fg)]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#06060A]"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>بازگشت به حلقه زنده</span>
+                      <span>بازگشت به نمای اصلی</span>
                     </button>
-                  )}
+                  ) : null}
                 </div>
 
-                <span className="font-tech text-[11px] px-2.5 py-1 rounded bg-[#09090B]/70 text-[#F5F3EE] border border-white/10 backdrop-blur-sm">
-                  {activeStyleframeObj ? activeStyleframeObj.timecode : `LIVE LOOP · ${project.duration}`}
+                <span className="font-tech text-[11px] px-3 py-1 rounded-full bg-[#06060A]/75 text-white border border-white/15 backdrop-blur-md">
+                  {activeStyleframeObj ? activeStyleframeObj.timecode : 'CONCEPT PREVIEW'}
                 </span>
               </div>
             </div>
 
             {activeStyleframeObj && (
-              <p className="mt-3 text-xs sm:text-[13px] text-[var(--fg-secondary)]">
-                <strong className="text-[var(--fg-primary)]">{activeStyleframeObj.label}:</strong>{' '}
+              <p className="mt-3 text-xs sm:text-[13px] text-white/75">
+                <strong className="text-white">{activeStyleframeObj.label}:</strong>{' '}
                 {activeStyleframeObj.caption}
               </p>
             )}
           </div>
 
-          {/* 3 Visual Styleframe Thumbnails */}
+          {/* 3 Interactive Frame Previews */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-[var(--fg-primary)]">
-                استایل‌فریم‌های کلیدی (Styleframes)
+              <h3 className="text-sm font-bold text-white">
+                فریم‌های کلیدی و حالات حرکت
               </h3>
-              <span className="text-xs text-[var(--fg-muted)]">
-                برای بزرگ‌نمایی روی هر فریم کلیک کنید
+              <span className="text-xs text-white/50">
+                برای بررسی روی هر فریم کلیک کنید
               </span>
             </div>
 
@@ -167,26 +169,24 @@ export function CaseStudyModal({
                   <button
                     key={sf.id}
                     type="button"
-                    onClick={() =>
-                      setSelectedFrame(isSelected ? null : sf.frameIndex)
-                    }
-                    className={`group flex flex-col text-right rounded-xl border p-2 transition-all duration-200 ${
+                    onClick={() => setSelectedFrame(isSelected ? null : sf.frameIndex)}
+                    className={`group flex flex-col text-right rounded-2xl border p-2 transition-all duration-200 ${
                       isSelected
-                        ? 'border-[var(--accent)] bg-[var(--bg-surface)]'
-                        : 'border-[var(--border-subtle)] bg-transparent hover:border-[var(--border-strong)]'
+                        ? 'border-[#67E8F9] bg-white/[0.08]'
+                        : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                     }`}
                   >
-                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded-lg bg-[var(--bg-surface)]">
+                    <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl bg-[#06060A]">
                       <ProjectCanvas
                         sceneId={project.sceneId}
-                        theme={theme}
+                        theme="dark"
                         styleframe={sf.frameIndex}
                       />
-                      <span className="font-tech absolute bottom-1.5 left-1.5 text-[10px] px-1.5 py-0.5 rounded bg-[#09090B]/70 text-[#F5F3EE]">
+                      <span className="font-tech absolute bottom-1.5 left-1.5 text-[10px] px-1.5 py-0.5 rounded bg-[#06060A]/80 text-white">
                         {sf.timecode}
                       </span>
                     </div>
-                    <span className="mt-2 text-xs font-semibold text-[var(--fg-primary)] line-clamp-1">
+                    <span className="mt-2 text-xs font-semibold text-white line-clamp-1">
                       {sf.label}
                     </span>
                   </button>
@@ -195,61 +195,57 @@ export function CaseStudyModal({
             </div>
           </div>
 
-          {/* Editorial Meta Grid (Role & Software Stack) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-[var(--border-subtle)] py-6">
+          {/* Meta Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-white/10 py-6">
             <div>
-              <h3 className="text-xs font-semibold text-[var(--fg-muted)] mb-2">
-                نقش شما در پروژه
+              <h3 className="text-xs font-semibold text-white/50 mb-2">
+                نقش در پروژه
               </h3>
-              <p className="text-sm sm:text-[15px] font-semibold text-[var(--fg-primary)]">
+              <p className="text-sm sm:text-[15px] font-semibold text-white">
                 {project.role}
               </p>
-              <p className="mt-1 text-xs text-[var(--fg-secondary)]">
-                کارفرما: {project.client}
-              </p>
+              <p className="mt-1 text-xs text-white/60">{project.client}</p>
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold text-[var(--fg-muted)] mb-2">
-                نرم‌افزارها و ابزارهای اجرا
+              <h3 className="text-xs font-semibold text-white/50 mb-2">
+                ابزارها و رویکرد
               </h3>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-medium text-[var(--fg-primary)]">
-                {project.softwareStack.map((tool, index) => (
-                  <span key={tool} className="inline-flex items-center gap-3">
-                    <span className="font-tech text-xs sm:text-[13px]">{tool}</span>
-                    {index < project.softwareStack.length - 1 && (
-                      <span aria-hidden="true" className="text-[var(--fg-muted)]">
-                        ·
-                      </span>
-                    )}
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white">
+                {project.softwareStack.map((tool) => (
+                  <span
+                    key={tool}
+                    className="font-tech rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px]"
+                  >
+                    {tool}
                   </span>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Concept & Challenge */}
+          {/* Concept & Deliverables */}
           <div className="grid grid-cols-1 gap-6">
             <div>
-              <h3 className="text-base font-bold text-[var(--fg-primary)] mb-2.5">
-                کانسپت و چالش پروژه
+              <h3 className="text-base font-bold text-white mb-2.5">
+                ایده و هدف این تمرین
               </h3>
-              <p className="text-sm sm:text-[15px] leading-[1.85] text-[var(--fg-secondary)]">
+              <p className="text-sm sm:text-[15px] leading-[1.85] text-white/75">
                 {project.concept}
               </p>
-              <p className="mt-3 text-sm sm:text-[15px] leading-[1.85] text-[var(--fg-secondary)]">
+              <p className="mt-3 text-sm sm:text-[15px] leading-[1.85] text-white/70">
                 {project.challenge}
               </p>
             </div>
 
             <div>
-              <h3 className="text-sm font-bold text-[var(--fg-primary)] mb-3">
-                خروجی‌های تحویل‌شده
+              <h3 className="text-sm font-bold text-white mb-3">
+                موارد تمرینی و خروجی‌ها
               </h3>
-              <ul className="space-y-2 text-sm text-[var(--fg-secondary)]">
+              <ul className="space-y-2 text-sm text-white/75">
                 {project.deliverables.map((item, idx) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="font-tech text-xs text-[var(--accent)] mt-1 shrink-0">
+                    <span className="font-tech text-xs text-[#67E8F9] mt-1 shrink-0">
                       0{idx + 1}
                     </span>
                     <span>{item}</span>
@@ -260,21 +256,21 @@ export function CaseStudyModal({
           </div>
 
           {/* Footer CTA inside Drawer */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 pb-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-6 pb-2">
             <div>
-              <p className="text-sm font-bold text-[var(--fg-primary)]">
-                پروژه‌ای با حال‌وهوای مشابه در ذهن دارید؟
+              <p className="text-sm font-bold text-white">
+                ایده مشابهی برای پروژه یا همکاری دارید؟
               </p>
-              <p className="text-xs text-[var(--fg-muted)] mt-0.5">
-                زمان‌بندی و جزئیات اولیه را ارسال کنید تا ظرف ۲۴ ساعت پاسخ دهم.
+              <p className="text-xs text-white/55 mt-0.5">
+                پیام کوتاهی بفرستید تا درباره‌اش صحبت کنیم.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onRequestSimilar(project.category)}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-fg)] transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-extrabold text-[#06060A] transition-transform hover:scale-[1.03] whitespace-nowrap shrink-0"
             >
-              <span>سفارش پروژه مشابه</span>
+              <span>ارسال پیام همکاری</span>
               <ArrowUpLeft className="w-4 h-4" />
             </button>
           </div>
