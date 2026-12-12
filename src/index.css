@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Warm Editorial (Light Theme — Ordinary Folk & Vucko inspired) */
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #EFECE4;
+  --bg-surface-elevated: #FAF8F4;
+  --bg-header: rgba(247, 245, 240, 0.84);
+  --fg-primary: #121214;
+  --fg-secondary: #4A4A50;
+  --fg-muted: #6C6B72;
+  --border-subtle: rgba(18, 18, 20, 0.11);
+  --border-strong: rgba(18, 18, 20, 0.22);
+  --accent: #FF4D29;
+  --accent-secondary: #121214;
+  --accent-fg: #FFFFFF;
+  --scrim-bg: rgba(18, 18, 20, 0.72);
+  --font-persian: 'IRANYekan', 'Vazirmatn', system-ui, sans-serif;
+  --font-mono-tech: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  /* Dark Cinema (Obsidian Theme — Panoply inspired) */
+  --bg-canvas: #09090B;
+  --bg-surface: #121216;
+  --bg-surface-elevated: #18181E;
+  --bg-header: rgba(9, 9, 11, 0.82);
+  --fg-primary: #F5F3EE;
+  --fg-secondary: #B4B2AC;
+  --fg-muted: #84838A;
+  --border-subtle: rgba(245, 243, 238, 0.10);
+  --border-strong: rgba(245, 243, 238, 0.22);
+  --accent: #E6FF4B;
+  --accent-secondary: #8B5CF6;
+  --accent-fg: #09090B;
+  --scrim-bg: rgba(9, 9, 11, 0.78);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-persian);
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    transition: background-color 360ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    font-family: var(--font-persian);
+    background-color: var(--bg-canvas);
+    color: var(--fg-primary);
+    overflow-x: hidden;
+    font-feature-settings: "ss01";
+    transition: background-color 360ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Optical compensation for light text on dark surfaces */
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.font-tech {
+  font-family: var(--font-mono-tech);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tabular-fa {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth infinite marquee (always LTR internally to avoid RTL browser jump quirks) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle custom range slider for Showreel Lightbox scrubber */
+input[type="range"].reel-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"].reel-scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type="range"].reel-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  margin-top: -5px;
+  border: 2px solid #09090B;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].reel-scrubber:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type="range"].reel-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid #09090B;
+}
