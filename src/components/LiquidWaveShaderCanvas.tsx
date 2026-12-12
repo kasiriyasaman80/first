@@ -291,7 +291,7 @@ export function LiquidWaveShaderCanvas({
     return (
       <div className={`relative overflow-hidden ${className}`}>
         <img
-          src="/images/hero-fallback.jpg"
+          src={`${import.meta.env.BASE_URL}images/hero-fallback.jpg`}
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover object-left"

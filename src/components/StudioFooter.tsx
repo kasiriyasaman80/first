@@ -87,7 +87,7 @@ export function StudioFooter({
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold text-white/45 mb-3.5">نقشه سایت</h3>
+            <h3 className="text-xs font-bold text-white/70 mb-3.5">نقشه سایت</h3>
             <ul className="space-y-2.5 text-sm text-white/80">
               <li>
                 <a href="#top" className="hover:text-[#67E8F9] transition-colors">
@@ -113,7 +113,7 @@ export function StudioFooter({
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold text-white/45 mb-3.5">مسیرها و ارتباط</h3>
+            <h3 className="text-xs font-bold text-white/70 mb-3.5">مسیرها و ارتباط</h3>
             <ul className="space-y-2.5 text-sm text-white/80">
               <li>
                 <a
@@ -157,7 +157,7 @@ export function StudioFooter({
             </span>
           </a>
 
-          <p className="text-xs text-white/55 text-center">
+          <p className="text-xs text-white/70 text-center">
             <span className="tabular-fa">۱۴۰۴</span> • آزمایشگاه تمرین، موشن‌گرافیک و هوش مصنوعی
           </p>
 

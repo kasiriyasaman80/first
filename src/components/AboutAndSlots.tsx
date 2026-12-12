@@ -14,7 +14,7 @@ export function AboutAndSlots() {
           <p className="text-xs font-medium text-[#C4B5FD]">
             ۰۲. جایگاه‌های آماده برای تکمیل تدریجی پورتفولیو
           </p>
-          <span className="text-xs text-white/50">
+          <span className="text-xs text-white/70">
             آماده برای جایگذاری عکس شخصی و اولین نمونه‌کار واقعی آینده
           </span>
         </div>
@@ -34,7 +34,7 @@ export function AboutAndSlots() {
                 <h3 className="text-base font-extrabold text-white">
                   جای خالی پرتره شخصی
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-white/60">
+                <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-white/75">
                   این قاب کنار بخش «معرفی شخص» برای قرار گرفتن عکس پرتره خودت خالی و آماده نگه
                   داشته شده است.
                 </p>
@@ -56,7 +56,7 @@ export function AboutAndSlots() {
                 <h3 className="text-base font-extrabold text-white">
                   جای خالی اولین نمونه‌کار واقعی
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-white/60">
+                <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-white/75">
                   آماده برای اضافه کردن تصویر، ویدیو و توضیحات اولین پروژه واقعی آینده بدون
                   به‌هم‌ریختگی چیدمان.
                 </p>
@@ -86,7 +86,7 @@ export function AboutAndSlots() {
               ساخت سایت با ابزارهای هوش مصنوعی باز کرده است.
             </p>
 
-            <p className="mt-3 text-sm leading-[1.9] text-white/65">
+            <p className="mt-3 text-sm leading-[1.9] text-white/75">
               اینجا با این باور ساخته شده که چه یک تامنیل ساده بسازیم و چه یک سایت کامل، تمرین
               مداوم کیفیت را جلو می‌برد. کنار طراحی و موشن، به‌صورت پاره‌وقت مبانی هوش مصنوعی به
               بچه‌ها تدریس می‌شود و یادگیری زبان انگلیسی هم ادامه دارد.
@@ -95,7 +95,7 @@ export function AboutAndSlots() {
             <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 gap-4">
               {LEARNING_HIGHLIGHTS.map((item) => (
                 <div key={item.label}>
-                  <p className="text-[11px] text-white/50">{item.label}</p>
+                  <p className="text-[11px] text-white/70">{item.label}</p>
                   <p className="mt-0.5 text-xs sm:text-[13px] font-bold text-white">
                     {item.value}
                   </p>
@@ -118,11 +118,11 @@ export function AboutAndSlots() {
                     {pillar.title}
                   </h3>
                 </div>
-                <span className="font-tech text-[11px] text-white/45 shrink-0">
+                <span className="font-tech text-[11px] text-white/65 shrink-0">
                   {pillar.englishTag}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm leading-[1.85] text-white/70">
+              <p className="text-xs sm:text-sm leading-[1.85] text-white/75">
                 {pillar.description}
               </p>
             </LiquidGlassCard>

@@ -34,7 +34,10 @@ function CardArtwork({ project }: { project: CaseStudy }) {
 
   if (project.visualType === 'landing-ui') {
     return (
-      <div className="relative flex h-full w-full items-center justify-center gap-3.5 bg-[radial-gradient(circle_at_30%_30%,rgba(56,189,248,0.28),rgba(139,92,246,0.20),#090910_82%)] p-5">
+      <div
+        aria-hidden="true"
+        className="relative flex h-full w-full items-center justify-center gap-3.5 bg-[radial-gradient(circle_at_30%_30%,rgba(56,189,248,0.28),rgba(139,92,246,0.20),#090910_82%)] p-5"
+      >
         <div className="w-24 sm:w-28 rounded-2xl border border-[#C4B5FD]/35 bg-[#A78BFA]/15 p-3 backdrop-blur-xl shadow-xl transition-transform duration-500 ease-out group-hover/glass:-translate-y-2 group-hover/glass:translate-x-1">
           <div className="mb-3 h-6 w-6 rounded-full bg-gradient-to-br from-[#67E8F9] to-[#A78BFA]" />
           <div className="mb-2 h-2 w-4/5 rounded-full bg-white/50" />
@@ -58,7 +61,10 @@ function CardArtwork({ project }: { project: CaseStudy }) {
   }
 
   return (
-    <div className="relative flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_70%_40%,rgba(244,114,182,0.22),rgba(99,102,241,0.24),#090910_85%)] p-6">
+    <div
+      aria-hidden="true"
+      className="relative flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_70%_40%,rgba(244,114,182,0.22),rgba(99,102,241,0.24),#090910_85%)] p-6"
+    >
       <div className="pointer-events-none absolute inset-4 rounded-xl border border-dashed border-white/15" />
       <div className="relative flex items-center justify-center">
         <div className="flex h-24 w-36 sm:h-28 sm:w-44 -rotate-6 translate-x-4 items-center justify-center rounded-2xl border border-white/30 bg-gradient-to-br from-white/15 to-white/[0.03] px-3 text-center text-sm sm:text-base font-black text-white shadow-2xl backdrop-blur-lg transition-transform duration-500 ease-out group-hover/glass:-rotate-3 group-hover/glass:scale-[1.04]">
@@ -190,6 +196,7 @@ export function WorksCarousel({
       aria-label="نمونه‌کارهای تمرینی"
       className="scroll-mt-24 relative py-10 sm:py-16"
     >
+      <h2 className="sr-only">نمونه‌کارهای تمرینی</h2>
       {/* Continuous Sliding Viewport (dir="ltr" strictly for predictable X translation) */}
       <div
         ref={viewportRef}
@@ -254,7 +261,7 @@ export function WorksCarousel({
                 style={{
                   width: `${slotWidth}px`,
                   transform: `scale(${isActive ? 1.03 : 0.92})`,
-                  opacity: isActive ? 1 : 0.65,
+                  opacity: isActive ? 1 : 0.8,
                   transition: disableTransition
                     ? 'none'
                     : `transform ${SLIDE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${SLIDE_DURATION_MS}ms ease`,
@@ -268,22 +275,17 @@ export function WorksCarousel({
                       if (isActive) onSelectProject(project);
                       else stepBy(idx - trackIdx);
                     }}
-                    aria-label={
-                      isActive
-                        ? `مشاهده جزئیات ${project.title}`
-                        : `انتخاب اسلاید ${project.title}`
-                    }
                     className="w-full text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67E8F9] rounded-2xl"
                   >
                     <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A12]">
                       <CardArtwork project={project} />
 
-                      <span className="absolute top-3 right-3 rounded-full border border-white/20 bg-[#06060A]/70 px-3 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md">
+                      <span className="absolute top-3 right-3 rounded-full border border-white/20 bg-[#06060A]/80 px-3 py-1 text-[11px] font-semibold text-white/95 backdrop-blur-md">
                         {project.badgeLabel}
                       </span>
 
                       {project.durationBadge && (
-                        <span className="font-tech absolute top-3 left-3 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                        <span className="font-tech absolute top-3 left-3 rounded-full border border-white/25 bg-[#06060A]/75 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
                           {project.durationBadge}
                         </span>
                       )}
@@ -298,7 +300,7 @@ export function WorksCarousel({
                         >
                           {project.title}
                         </h3>
-                        <p className="mt-1 text-xs text-white/60 line-clamp-1">
+                        <p className="mt-1 text-xs text-white/80 line-clamp-1">
                           {project.summary}
                         </p>
                       </div>
@@ -321,8 +323,8 @@ export function WorksCarousel({
         </div>
       </div>
 
-      {/* Subtle Minimal Pagination Dots */}
-      <div className="mt-4 flex items-center justify-center gap-2">
+      {/* Accessible Minimal Pagination Dots (28x28 hit area) */}
+      <div className="mt-3 flex items-center justify-center gap-1">
         {CONCEPT_PROJECTS.map((project, idx) => {
           const active = idx === activeDotIndex;
           return (
@@ -334,12 +336,16 @@ export function WorksCarousel({
                 setTrackIdx(total + idx);
               }}
               aria-label={`رفتن به اسلاید ${toPersianDigits(idx + 1)}: ${project.title}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                active
-                  ? 'w-7 bg-gradient-to-r from-[#C4B5FD] to-[#67E8F9]'
-                  : 'w-1.5 bg-white/15 hover:bg-white/35'
-              }`}
-            />
+              className="flex min-h-[28px] min-w-[28px] items-center justify-center p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#67E8F9] rounded-full"
+            >
+              <span
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  active
+                    ? 'w-7 bg-gradient-to-r from-[#C4B5FD] to-[#67E8F9]'
+                    : 'w-1.5 bg-white/25 hover:bg-white/45'
+                }`}
+              />
+            </button>
           );
         })}
       </div>
